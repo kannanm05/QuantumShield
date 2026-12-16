@@ -2,7 +2,7 @@
 Module 3 - Shor's algorithm: why RSA is a target
 ================================================
 Session link: "Quantum Algorithms" (Shor), "Building Quantum Resilience"
-              (RSA/ECC are broken by a cryptographically relevant quantum
+              (RSA/ECC are broken by a sufficiently capable fault-tolerant quantum
               computer), "Qiskit 101" (Shor implementation).
 
 What we build
@@ -31,6 +31,14 @@ N_WORK = 4      # work qubits      -> holds numbers 0..15
 
 def mod_mult_gate(a: int, n: int = N) -> UnitaryGate:
     """Gate U_a with U_a|x> = |a*x mod n>  (x < n);  |x> unchanged for x >= n."""
+    if not isinstance(a, int) or isinstance(a, bool) or not isinstance(n, int) or isinstance(n, bool):
+        raise TypeError("a and n must be integers")
+    if n < 2 or n > 2 ** N_WORK:
+        raise ValueError(f"n must be between 2 and {2 ** N_WORK}")
+    if not 1 <= a < n:
+        raise ValueError("a must satisfy 1 <= a < n")
+    if gcd(a, n) != 1:
+        raise ValueError("a and n must be coprime for modular multiplication to be a permutation")
     dim = 2 ** N_WORK
     mat = np.zeros((dim, dim))
     for x in range(dim):

@@ -22,15 +22,15 @@ from dataclasses import dataclass
 # --- Which algorithms does quantum computing threaten? (from the Resilience session) ---
 ALGORITHMS = [
     # name,                 type,              quantum attack,     verdict,        recommendation
-    ("RSA-2048",            "asymmetric",      "Shor",             "BROKEN",       "Migrate to ML-KEM / ML-DSA (NIST FIPS 203/204)"),
-    ("ECC (P-256)",         "asymmetric",      "Shor",             "BROKEN",       "Migrate to ML-KEM / ML-DSA"),
-    ("Diffie-Hellman",      "key exchange",    "Shor",             "BROKEN",       "Use ML-KEM (hybrid with classical)"),
-    ("AES-128",             "symmetric",       "Grover",           "WEAKENED",     "Use AES-256 (still ~128-bit effective)"),
-    ("AES-256",             "symmetric",       "Grover",           "OK",           "Keep"),
-    ("SHA-256",             "hash",            "Grover",           "OK",           "Keep (prefer SHA-384+ for long-term)"),
-    ("ML-KEM (FIPS 203)",   "PQC key encaps.", "none known",       "QUANTUM-SAFE", "Adopt, ideally hybrid with classical"),
-    ("ML-DSA (FIPS 204)",   "PQC signature",   "none known",       "QUANTUM-SAFE", "Adopt for signatures"),
-    ("BB84 QKD",            "quantum key",     "none (physics)",   "QUANTUM-SAFE", "Needs dedicated optical hardware; authenticate the classical channel"),
+    ("RSA-2048",            "asymmetric",      "Shor",             "Quantum-vulnerable", "Plan migration to ML-KEM key establishment"),
+    ("ECC (P-256)",         "asymmetric",      "Shor",             "Quantum-vulnerable", "Plan migration; ML-DSA is for signatures"),
+    ("Diffie-Hellman",      "key exchange",    "Shor",             "Quantum-vulnerable", "Consider ML-KEM key establishment"),
+    ("AES-128",             "symmetric",       "Grover",           "Reduced margin", "Consider AES-256 (about 128-bit effective search strength)"),
+    ("AES-256",             "symmetric",       "Grover",           "No immediate change in this model", "Keep under current assumptions"),
+    ("SHA-256",             "hash",            "Grover",           "No immediate change in this model", "Review output-size needs for long-term use"),
+    ("ML-KEM (FIPS 203)",   "key establishment", "none known",     "Designed to resist known quantum attacks", "Key establishment / encapsulation; deployment still needs review"),
+    ("ML-DSA (FIPS 204)",   "digital signature", "none known",     "Designed to resist known quantum attacks", "Digital signatures; it does not establish shared keys"),
+    ("BB84 QKD",            "quantum key",     "security under assumptions", "Hardware-dependent protocol", "Requires quantum hardware and authenticated classical communication"),
 ]
 
 # --- Illustrative sector profiles: (data shelf-life X, migration time Y) in years ---
@@ -71,8 +71,17 @@ class RiskAssessment:
                 f"(buffer {-self.margin} yrs) -> plan migration")
 
 
-def assess(sector: str, crqc_years: int = 10) -> RiskAssessment:
-    x, y = SECTORS[sector]
+def assess(sector: str, crqc_years: int = 10, shelf_life: int | None = None,
+           migration: int | None = None) -> RiskAssessment:
+    if not isinstance(crqc_years, int) or isinstance(crqc_years, bool) or crqc_years < 0:
+        raise ValueError("crqc_years must be a non-negative integer scenario input")
+    if sector not in SECTORS and (shelf_life is None or migration is None):
+        raise ValueError("custom sectors require shelf_life and migration inputs")
+    default_x, default_y = SECTORS.get(sector, (None, None))
+    x = default_x if shelf_life is None else shelf_life
+    y = default_y if migration is None else migration
+    if any(not isinstance(v, int) or isinstance(v, bool) or v < 0 for v in (x, y)):
+        raise ValueError("shelf_life and migration must be non-negative integers")
     return RiskAssessment(sector, x, y, crqc_years)
 
 

@@ -16,12 +16,15 @@ from qiskit_aer import AerSimulator
 
 
 def optimal_iterations(n: int) -> int:
+    if not isinstance(n, int) or isinstance(n, bool) or n < 2:
+        raise ValueError("n must be an integer of at least 2")
     return max(1, math.floor(math.pi / 4 * math.sqrt(2 ** n)))
 
 
 def grover_circuit(n: int, target: str, iterations: int | None = None) -> QuantumCircuit:
     """Grover circuit that searches for the n-bit string `target` (e.g. '1011')."""
-    assert len(target) == n and set(target) <= {"0", "1"}
+    if not isinstance(target, str) or len(target) != n or not target or set(target) > {"0", "1"}:
+        raise ValueError("target must be an n-character binary string")
     k = optimal_iterations(n) if iterations is None else iterations
     qc = QuantumCircuit(n, n)
     qc.h(range(n))                                   # equal superposition of all keys
