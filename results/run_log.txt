@@ -1,0 +1,65 @@
+
+=== 1. QUBITS, SUPERPOSITION & THE BLOCH SPHERE ===
+   [saved] results/fig01_bloch_states.png
+
+=== 2. QUANTUM RANDOM NUMBER GENERATOR (coin + dice) ===
+coin toss counts : {'1': 531, '0': 493}
+dice counts      : {1: 109, 2: 96, 3: 90, 4: 92, 5: 107, 6: 106}
+monobit test on 4000 bits: p = 0.467  (PASS)
+   [saved] results/fig02_qrng_coin_dice.png
+
+=== 3. BB84 QUANTUM KEY DISTRIBUTION ===
+   [saved] results/fig03a_bb84_qubit_circuit_no_eve.png
+   [saved] results/fig03b_bb84_qubit_circuit_with_eve.png
+No eavesdropper          mean QBER =   0.0%  (+/- 0.0%, 5 runs)
+Channel noise p=0.10     mean QBER =   3.5%  (+/- 0.9%, 5 runs)
+Eve intercept-resend     mean QBER =  23.8%  (+/- 2.0%, 5 runs)
+example run, clean channel : sent=512  sifted=237  sample=118  QBER=0.0%  eve=False  noise=0.0  -> SECURE - key accepted
+example run, Eve present   : sent=512  sifted=237  sample=118  QBER=22.9%  eve=True  noise=0.0  -> ABORTED - eavesdropper / too much noise
+P(Eve caught) with a 118-bit sample = 1.0000000000
+   [saved] results/fig04_bb84_qber_scenarios.png
+
+Noise sweep (QBER vs channel noise) ...
+   [saved] results/fig05_qber_vs_noise.png
+
+=== 4. SHOR'S ALGORITHM - FACTORING N = 15 AND BREAKING TOY RSA ===
+   [saved] results/fig06_shor_circuit.png
+measured phase values y (out of 16): {0: 488, 4: 500, 8: 511, 12: 549}
+period r = 4  ->  factors of 15 = (3, 5)
+toy RSA attack: {'N': 15, 'e': 3, 'ciphertext': 13, 'period_r': 4, 'factors': (3, 5), 'private_key_d': 3, 'recovered': 7, 'original': 7, 'broken': True}
+   [saved] results/fig07_shor_histogram.png
+
+=== 5. GROVER'S ALGORITHM - SEARCHING A 4-BIT KEY ===
+   [saved] results/fig08_grover_circuit_1_iteration.png
+secret key = 1011; iterations = 3; top results = [('1011', 1972), ('0011', 8), ('0010', 6)]
+success probability = 96.3%   (random guess would be 6.2%)
+   [saved] results/fig09_grover_histogram.png
+   [saved] results/fig10_grover_success_vs_iterations.png
+   [saved] results/fig11_key_search_scaling.png
+AES-128: classical ~2^127 guesses, Grover ~2^64 iterations;  AES-256: Grover ~2^128 -> still safe
+
+=== 6. QUANTUM-RISK ASSESSMENT (Mosca's inequality, harvest-now-decrypt-later) ===
+algorithm           attack      verdict
+RSA-2048            Shor        BROKEN        Migrate to ML-KEM / ML-DSA (NIST FIPS 203/204)
+ECC (P-256)         Shor        BROKEN        Migrate to ML-KEM / ML-DSA
+Diffie-Hellman      Shor        BROKEN        Use ML-KEM (hybrid with classical)
+AES-128             Grover      WEAKENED      Use AES-256 (still ~128-bit effective)
+AES-256             Grover      OK            Keep
+SHA-256             Grover      OK            Keep (prefer SHA-384+ for long-term)
+ML-KEM (FIPS 203)   none known  QUANTUM-SAFE  Adopt, ideally hybrid with classical
+ML-DSA (FIPS 204)   none known  QUANTUM-SAFE  Adopt for signatures
+BB84 QKD            none (physics)QUANTUM-SAFE  Needs dedicated optical hardware; authenticate the classical channel
+
+Sector exposure for scenario Z = 10 years (ILLUSTRATIVE assumptions):
+  Banking & payments         AT RISK: X+Y = 17 yrs > Z = 10 yrs (exposed by 7 yrs) -> start migration now
+  Healthcare records         AT RISK: X+Y = 36 yrs > Z = 10 yrs (exposed by 26 yrs) -> start migration now
+  Government & defence       AT RISK: X+Y = 33 yrs > Z = 10 yrs (exposed by 23 yrs) -> start migration now
+  Supply chain & logistics   OK for now: X+Y = 9 yrs <= Z = 10 yrs (buffer 1 yrs) -> plan migration
+  E-commerce & retail        OK for now: X+Y = 6 yrs <= Z = 10 yrs (buffer 4 yrs) -> plan migration
+   [saved] results/fig12_mosca_sector_risk.png
+
+=== 7. HYBRID QUANTUM-RESILIENT SECURE CHANNEL ===
+[no Eve]  session key (256-bit) derived from QKD key (119 bits) + PQC secret
+          ciphertext = e8ea6f082191d72689cd555368f5f019d87abd171f2759bd...
+          Bob decrypts -> 'Transfer approved: batch 42 - confidential'
+[Eve on line] channel refused: BB84 aborted: QBER 22.9% exceeds threshold

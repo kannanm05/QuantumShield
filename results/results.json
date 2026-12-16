@@ -1,0 +1,102 @@
+{
+  "qrng": {
+    "coin": {
+      "1": 531,
+      "0": 493
+    },
+    "dice": {
+      "1": 109,
+      "2": 96,
+      "3": 90,
+      "4": 92,
+      "5": 107,
+      "6": 106
+    },
+    "monobit_p": 0.467
+  },
+  "bb84_qber": {
+    "No eavesdropper": 0.0,
+    "Channel noise p=0.10": 0.0354,
+    "Eve intercept-resend": 0.2382
+  },
+  "bb84_runs": {
+    "clean": "sent=512  sifted=237  sample=118  QBER=0.0%  eve=False  noise=0.0  -> SECURE - key accepted",
+    "eve": "sent=512  sifted=237  sample=118  QBER=22.9%  eve=True  noise=0.0  -> ABORTED - eavesdropper / too much noise"
+  },
+  "noise_sweep": {
+    "0.0": 0.0,
+    "0.05": 0.0178,
+    "0.1": 0.0396,
+    "0.15": 0.0694,
+    "0.2": 0.0991,
+    "0.25": 0.1209,
+    "0.3": 0.1585,
+    "0.35": 0.1842,
+    "0.4": 0.2119,
+    "0.45": 0.2335,
+    "0.5": 0.2631
+  },
+  "shor": {
+    "counts": {
+      "0": 488,
+      "4": 500,
+      "8": 511,
+      "12": 549
+    },
+    "period": 4,
+    "factors": [
+      3,
+      5
+    ],
+    "rsa_attack": {
+      "N": 15,
+      "e": 3,
+      "ciphertext": 13,
+      "period_r": 4,
+      "factors": [
+        3,
+        5
+      ],
+      "private_key_d": 3,
+      "recovered": 7,
+      "original": 7,
+      "broken": true
+    }
+  },
+  "grover": {
+    "target": "1011",
+    "iterations": 3,
+    "success": 0.9629
+  },
+  "risk_Z10": {
+    "Banking & payments": {
+      "X": 10,
+      "Y": 7,
+      "at_risk": true
+    },
+    "Healthcare records": {
+      "X": 30,
+      "Y": 6,
+      "at_risk": true
+    },
+    "Government & defence": {
+      "X": 25,
+      "Y": 8,
+      "at_risk": true
+    },
+    "Supply chain & logistics": {
+      "X": 5,
+      "Y": 4,
+      "at_risk": false
+    },
+    "E-commerce & retail": {
+      "X": 3,
+      "Y": 3,
+      "at_risk": false
+    }
+  },
+  "secure_channel": {
+    "message_ok": true,
+    "eve_blocked": true
+  }
+}
