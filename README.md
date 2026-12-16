@@ -50,3 +50,8 @@ The predefined sectors are illustrative. You can also supply your own assumption
 ## AI assistance and source materials
 
 This project was assembled with AI assistance, including code, explanations, documentation, and the notebook, using project materials and session transcripts supplied for the work. The mapping between modules and session topics reflects those materials; it does not establish personal live attendance. Review and understand the code before presenting or submitting it. The private source transcripts are not included in this repository.
+
+
+## Fresh Google Colab verification
+
+On 2026-12-16, the notebook was run from top to bottom in a newly allocated Google Colab Python 3 runtime. All 10 code cells completed without errors. This included installing the requirements, running the QRNG, BB84, Shor, Grover and risk demonstrations, and completing ML-KEM-768 encapsulation/decapsulation. Alice's and Bob's shared secrets matched; each independently derived the same HKDF session key; AES-GCM decrypted the demo message; and the attacked BB84 demo channel refused the message as expected. This records one successful run; simulator-generated randomness can change between runs.
