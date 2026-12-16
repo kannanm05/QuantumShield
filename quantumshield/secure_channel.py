@@ -73,7 +73,7 @@ def mlkem768_exchange() -> tuple[bytes, bytes, bytes]:
     if MLKEM768PrivateKey is None:
         raise RuntimeError("ML-KEM-768 needs cryptography>=48.0.0; install requirements.txt")
     alice_private = MLKEM768PrivateKey.generate()
-    ciphertext, bob_secret = alice_private.public_key().encapsulate()
+    bob_secret, ciphertext = alice_private.public_key().encapsulate()
     alice_secret = alice_private.decapsulate(ciphertext)
     return ciphertext, bob_secret, alice_secret
 
