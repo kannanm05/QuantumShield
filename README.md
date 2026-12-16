@@ -2,7 +2,7 @@
 
 An educational Python project that demonstrates quantum random number generation, BB84 key distribution, toy Shor and Grover algorithms, quantum risk assessment, and a hybrid secure-channel example.
 
-> This is a simulator-based learning project, not production cryptography. The Shor example factors 15 only, the quantum random numbers are simulator-generated, and the post-quantum shared secret is a placeholder. Risk estimates are illustrative assumptions.
+> This is an educational simulation, not production cryptography. The Shor example factors 15 only, QRNG output is simulator-generated, the BB84 flow is simplified, and risk estimates are illustrative assumptions.
 
 ## Open and run in Google Colab
 
@@ -33,9 +33,19 @@ The demo is organized as QRNG → BB84 → Shor → Grover → risk assessment �
 - `tests/` — project checks
 - `LICENSE` — MIT license
 
-## Scope and limitations
+## What this project does NOT implement
 
-All algorithms run in simulation. The RSA example uses N = 15 and does not demonstrate breaking real-world keys. The BB84 implementation is a simplified educational model. The hybrid channel uses random bytes as a stand-in for an ML-KEM shared secret; it does not implement ML-KEM. Do not use this code to protect real communications.
+- Execution on real quantum hardware. AerSimulator uses software simulation and pseudo-randomness.
+- Production-grade BB84: this simplified demo does not implement information reconciliation/error correction, authenticated classical communication, or finite-key security analysis. Its QBER threshold and Toeplitz-hash compression are for teaching and do not certify a secure final key.
+- A complete hybrid security protocol. The code demonstrates ML-KEM-768 key encapsulation from the `cryptography` library, HKDF and AES-GCM, but does not authenticate the public key or combine independently certified BB84 and ML-KEM protocols.
+- Breaking real-world RSA keys. The Shor demonstration factors N = 15 only.
+- Validated industry risk measurements. Sector values are assumptions; the CRQC timeline is a user-selected scenario, not a prediction.
+
+ML-KEM (FIPS 203) establishes/encapsulates shared keys; ML-DSA (FIPS 204) is for digital signatures. Algorithm labels in the risk table describe known quantum threat models and are not guarantees. Do not use this code to protect real communications.
+
+## Risk calculator inputs
+
+The predefined sectors are illustrative. You can also supply your own assumptions: `risk.assess("My sector", crqc_years=15, shelf_life=20, migration=5)`.
 
 ## AI assistance and source materials
 

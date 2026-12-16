@@ -55,7 +55,7 @@ bits = qrng.random_bits(4000, seed=3)
 p_val = qrng.monobit_test(bits)
 say("coin toss counts :", dict(coin))
 say("dice counts      :", dict(sorted(dice.items())))
-say(f"monobit test on 4000 bits: p = {p_val:.3f}  ({'PASS' if p_val >= 0.01 else 'FAIL'})")
+say(f"monobit balance check on 4000 simulator bits: p = {p_val:.3f}  ({'passes this one check' if p_val >= 0.01 else 'fails this check'})")
 RESULTS["qrng"] = dict(coin=dict(coin), dice=dict(sorted(dice.items())), monobit_p=round(p_val, 4))
 
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
@@ -213,11 +213,13 @@ save(fig, "fig12_mosca_sector_risk.png")
 
 # ------------------------------------------------------------------ 7. Secure channel
 say("\n=== 7. HYBRID QUANTUM-RESILIENT SECURE CHANNEL ===")
-pqc_secret = os.urandom(32)       # stand-in for an ML-KEM shared secret
+kem_ciphertext, bob_secret, alice_secret = sc.mlkem768_exchange()
+assert bob_secret == alice_secret
+pqc_secret = bob_secret
 msg = "Transfer approved: batch 42 - confidential"
 key = sc.derive_session_key(demo_ok, pqc_secret)
 nonce, ct = sc.encrypt(msg, key)
-say(f"[no Eve]  session key (256-bit) derived from QKD key ({len(demo_ok.key_bits)} bits) + PQC secret")
+say(f"[no Eve]  session key (256-bit) derived from QKD key ({len(demo_ok.key_bits)} bits) + ML-KEM-768 secret; ML-KEM ciphertext length {len(kem_ciphertext)} bytes")
 say(f"          ciphertext = {ct.hex()[:48]}...")
 say(f"          Bob decrypts -> '{sc.decrypt(nonce, ct, key)}'")
 try:

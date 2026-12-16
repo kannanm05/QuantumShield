@@ -3,4 +3,4 @@ qiskit-aer>=0.17
 numpy
 matplotlib
 pylatexenc
-cryptography
+cryptography>=48.0.0
