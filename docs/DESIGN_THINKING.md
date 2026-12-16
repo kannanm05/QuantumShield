@@ -22,13 +22,13 @@ Key insight from the sessions: **harvest-now-decrypt-later** attacks make the th
 
 ## 3. Ideate
 Ideas considered: (a) BB84 demo only, (b) Shor demo only, (c) quantum game, (d) QRNG app, (e) **one toolkit that tells the
-whole story: random numbers -> secure key exchange -> attack -> defence -> risk score**.
+whole story: randomness -> simplified key-exchange demo -> attack -> defence -> risk score**.
 Idea (e) was chosen because it uses the most session topics and answers the problem statement end to end.
 
 ## 4. Prototype
 Six small modules (`qrng`, `bb84`, `shor`, `grover`, `risk`, `secure_channel`) + `run_demo.py` + a Colab notebook.
 
 ## 5. Test
-* 9 automated tests (`pytest -q`) - all pass.
-* Results match theory: BB84 QBER ~0 % clean / ~24 % with Eve (theory 25 %); Grover 96.3 % (theory 96.1 %); Shor peaks at 0, 4, 8, 12.
+* Local checks: 18 tests passed; the ML-KEM integration test was skipped because this machine has an older `cryptography` package and cannot reach PyPI to upgrade it.
+* Previously saved demo results: BB84 QBER ~0 % clean / ~24 % with Eve (theory 25 %); Grover 96.3 % (theory 96.1 %); Shor peaks at 0, 4, 8, 12. The notebook has not yet been re-run end-to-end in Colab after the latest changes.
 * Next test (future work): let a real student/security officer use it and collect feedback.
